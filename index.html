@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Abror — Social Media Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --cream: #ede8dc;
+    --accent: #e8541a;
+    --accent2: #f2c94c;
+    --grey: #2a2a2a;
+    --mid: #888;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+    mix-blend-mode: difference;
+  }
+  .cursor.big {
+    width: 60px; height: 60px;
+    background: var(--accent);
+    opacity: 0.3;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    mix-blend-mode: difference;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a, .nav-btn {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover, .nav-btn:hover { opacity: 1; }
+  .nav-btn {
+    background: none;
+    border: none;
+    cursor: none;
+    font-family: 'DM Sans', sans-serif;
+    padding: 0;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 0 80px 48px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 10vw, 160px);
+    line-height: 0.9;
+    letter-spacing: -2px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-title .italic {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    margin-top: 40px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--mid);
+    max-width: 360px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-cta {
+    margin-top: 48px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--white);
+    padding: 16px 36px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover {
+    background: var(--accent2);
+    color: var(--black);
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    background: none;
+    border: none;
+    cursor: none;
+    font-family: 'DM Sans', sans-serif;
+    padding: 0;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-ghost:hover { opacity: 1; }
+  .btn-ghost::after {
+    content: '→';
+    transition: transform 0.3s;
+  }
+  .btn-ghost:hover::after { transform: translateX(4px); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 18vw, 300px);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.05);
+    pointer-events: none;
+    animation: fadeUp 1s 0.2s forwards;
+    opacity: 0;
+  }
+
+  .hero-visual {
+    position: absolute;
+    inset: 0;
+    background: var(--grey);
+    overflow: hidden;
+  }
+
+  .phone-mockup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 220px;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .phone-body {
+    background: var(--black);
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 36px;
+    padding: 12px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+  }
+
+  .phone-screen {
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    border-radius: 28px;
+    height: 380px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .phone-screen-content {
+    padding: 20px 16px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .insta-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .insta-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, var(--accent), var(--accent2));
+  }
+
+  .insta-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  .insta-handle {
+    font-size: 10px;
+    color: var(--mid);
+  }
+
+  .insta-post {
+    flex: 1;
+    background: linear-gradient(135deg, rgba(232,84,26,0.3), rgba(242,201,76,0.2));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+  }
+
+  .insta-stats {
+    display: flex;
+    gap: 16px;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 10px;
+    color: var(--white);
+  }
+
+  .phone-notch {
+    width: 80px; height: 12px;
+    background: var(--black);
+    border-radius: 0 0 12px 12px;
+    margin: 0 auto 8px;
+  }
+
+  /* floating elements behind phone */
+  .hero-float-tag {
+    position: absolute;
+    background: var(--accent);
+    color: var(--white);
+    padding: 8px 16px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+    animation: floatSide 5s ease-in-out infinite;
+  }
+  .hero-float-tag:nth-child(2) {
+    top: 25%;
+    left: 8%;
+    animation-delay: -2s;
+  }
+  .hero-float-tag:nth-child(3) {
+    bottom: 30%;
+    right: 8%;
+    background: var(--accent2);
+    color: var(--black);
+    animation-delay: -1s;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  .scroll-text {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.4;
+    writing-mode: vertical-rl;
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--accent);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-flex;
+    animation: ticker 20s linear infinite;
+  }
+
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: var(--white);
+    padding: 0 40px;
+  }
+
+  .ticker-dot {
+    color: var(--black);
+    opacity: 0.5;
+  }
+
+  /* SERVICES */
+  .section {
+    padding: 120px 48px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 0.95;
+    letter-spacing: -1px;
+  }
+
+  .section-title .italic {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .services-grid {
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .service-card {
+    background: var(--black);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+    group: true;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+    transform-origin: left;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { background: var(--grey); }
+
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    line-height: 1;
+    pointer-events: none;
+    transition: color 0.4s;
+  }
+  .service-card:hover .service-num { color: rgba(232,84,26,0.08); }
+
+  .service-icon {
+    font-size: 32px;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .service-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* PORTFOLIO */
+  .portfolio-section {
+    padding: 120px 48px;
+    background: #0d0d0d;
+  }
+
+  .portfolio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 80px;
+  }
+
+  .portfolio-filter {
+    display: flex;
+    gap: 12px;
+  }
+
+  .filter-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--white);
+    padding: 8px 20px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--white);
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .project-card {
+    background: var(--grey);
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 4/5;
+    cursor: none;
+  }
+
+  .project-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+  }
+
+  .project-card:hover .project-bg { transform: scale(1.08); }
+
+  .project-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 32px;
+  }
+  .project-card:hover .project-overlay { opacity: 1; }
+
+  .project-category {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .project-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+  }
+
+  .project-stats {
+    margin-top: 12px;
+    display: flex;
+    gap: 16px;
+  }
+
+  .project-stat {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .project-ig {
+    margin-top: 10px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    opacity: 0.9;
+  }
+
+  .project-stat strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .project-tag {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    font-weight: 500;
+  }
+
+  /* NUMBERS */
+  .numbers-section {
+    padding: 100px 48px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .number-block {
+    background: var(--black);
+    padding: 48px 40px;
+    text-align: center;
+  }
+
+  .number-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 5vw, 80px);
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+  }
+
+  .number-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-top: 8px;
+    display: block;
+  }
+
+  /* ABOUT */
+  .about-section {
+    padding: 120px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-box {
+    background: var(--grey);
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-box::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(232,84,26,0.1), transparent);
+  }
+
+  .about-accent-box {
+    position: absolute;
+    bottom: -24px;
+    right: -24px;
+    width: 160px;
+    height: 160px;
+    background: var(--accent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  .about-accent-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .about-accent-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .about-text p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 36px;
+  }
+
+  .skill-tag {
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 8px 18px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--mid);
+    transition: all 0.3s;
+  }
+  .skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--accent);
+    padding: 120px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: 'WORK';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 400px;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(0,0,0,0.08);
+    pointer-events: none;
+    letter-spacing: -10px;
+    line-height: 1;
+  }
+
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 8vw, 120px);
+    line-height: 0.95;
+    color: var(--white);
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-title .line2 {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--black);
+  }
+
+  .cta-sub {
+    margin-top: 24px;
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-dark {
+    display: inline-block;
+    margin-top: 48px;
+    background: var(--black);
+    color: var(--white);
+    padding: 18px 48px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    transition: all 0.3s;
+    position: relative;
+    z-index: 1;
+  }
+  .btn-dark:hover {
+    background: var(--white);
+    color: var(--black);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    padding: 60px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .footer-links a, .footer-links .nav-btn {
+    color: var(--mid);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover, .footer-links .nav-btn:hover { color: var(--accent); }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+    50% { transform: translate(-50%, -50%) translateY(-16px); }
+  }
+
+  @keyframes floatSide {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-8px) rotate(1deg); }
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 120px 24px 60px; }
+    .hero-right { height: 50vh; }
+    .section { padding: 80px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .portfolio-section { padding: 80px 24px; }
+    .portfolio-header { flex-direction: column; gap: 24px; align-items: flex-start; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .numbers-section { grid-template-columns: 1fr 1fr; padding: 60px 24px; }
+    .about-section { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
+    .cta-section { padding: 80px 24px; }
+    footer { flex-direction: column; gap: 24px; padding: 40px 24px; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <div class="nav-logo">ALI ABROR</div>
+  <ul class="nav-links">
+    <li><button class="nav-btn" onclick="goTo('services')">Services</button></li>
+    <li><button class="nav-btn" onclick="goTo('work')">Work</button></li>
+    <li><button class="nav-btn" onclick="goTo('about')">About</button></li>
+    <li><button class="nav-btn" onclick="goTo('contact')">Contact</button></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">📱 Mobilographer · SMM Specialist</p>
+    <h1 class="hero-title">
+      Content<br>
+      that <span class="italic">sells</span>
+    </h1>
+    <p class="hero-desc">
+      Phone-first video production, social media management, and marketing strategy for brands that want to be remembered.
+    </p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="goTo('work')">See Work</button>
+      <button class="btn-ghost" onclick="goTo('contact')">Let's Talk</button>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-float-tag">Targeting</div>
+      <div class="hero-float-tag">6K+ Followers</div>
+
+      <div class="phone-mockup">
+        <div class="phone-body">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-screen-content">
+              <div class="insta-header">
+                <div class="insta-avatar"></div>
+                <div>
+                  <div class="insta-name">@bedpillowhostel</div>
+                  <div class="insta-handle">Hotel · Tashkent</div>
+                </div>
+              </div>
+              <div class="insta-post">🏨</div>
+              <div class="insta-stats">
+                <div class="stat-pill">6 037 followers</div>
+                <div class="stat-pill">82 posts</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-bg-text">SMM</div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span class="scroll-text">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Video Production <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Social Media Management <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Targeting <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Graphic Design <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Strategy <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Lead Magnets <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Sales Funnels <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Competitor Analysis <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Video Production <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Social Media Management <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Targeting <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Graphic Design <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Strategy <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Lead Magnets <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Sales Funnels <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">Competitor Analysis <span class="ticker-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <p class="section-label reveal">What I Do</p>
+  <h2 class="section-title reveal">Full-stack <span class="italic">social</span><br>media presence</h2>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-num">01</span>
+      <span class="service-icon">📱</span>
+      <div class="service-name">Mobile Video Production</div>
+      <p class="service-desc">Shot and edited entirely on phone. Reels, stories, product videos — crafted for scroll-stopping performance on every platform.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">02</span>
+      <span class="service-icon">🎯</span>
+      <div class="service-name">Targeting & Ads</div>
+      <p class="service-desc">Precision-targeted ad campaigns on Instagram and TikTok. From audience research to creatives to conversion tracking.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">03</span>
+      <span class="service-icon">📊</span>
+      <div class="service-name">Strategy & Analysis</div>
+      <p class="service-desc">Competitor analysis, ICP profiling, CJM mapping, and sales funnel architecture. Data-driven strategy that actually converts.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">04</span>
+      <span class="service-icon">🎨</span>
+      <div class="service-name">Graphic Design</div>
+      <p class="service-desc">Feed aesthetics, story templates, cover designs. Visual identity that stays consistent and on-brand across every format.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">05</span>
+      <span class="service-icon">🤖</span>
+      <div class="service-name">Chat Bots & Automation</div>
+      <p class="service-desc">Lead magnet deployment, DM automation, and chatbot setup. Turn followers into customers while you sleep.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">06</span>
+      <span class="service-icon">🚀</span>
+      <div class="service-name">Full Account Management</div>
+      <p class="service-desc">End-to-end social media management. Content calendar, daily posting, community engagement, and monthly reporting.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<div class="numbers-section">
+  <div class="number-block reveal">
+    <span class="number-val">9+</span>
+    <span class="number-label">Brands Managed</span>
+  </div>
+  <div class="number-block reveal">
+    <span class="number-val">30K+</span>
+    <span class="number-label">Followers Grown</span>
+  </div>
+  <div class="number-block reveal">
+    <span class="number-val">100%</span>
+    <span class="number-label">Phone-Shot Content</span>
+  </div>
+  <div class="number-block reveal">
+    <span class="number-val">2+</span>
+    <span class="number-label">Years Experience</span>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<section class="portfolio-section" id="work">
+  <div class="portfolio-header">
+    <div>
+      <p class="section-label reveal">Portfolio</p>
+      <h2 class="section-title reveal">Real brands,<br><span class="italic">real results</span></h2>
+    </div>
+    <div class="portfolio-filter">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Hotels</button>
+      <button class="filter-btn">Retail</button>
+      <button class="filter-btn">Services</button>
+    </div>
+  </div>
+
+  <div class="portfolio-grid">
+
+    <a class="project-card reveal" href="https://www.instagram.com/bedpillowhostel" target="_blank" style="text-decoration:none; display:block;">
+      <div class="project-bg" style="background: linear-gradient(135deg, #1a3a5c, #0d1f36);">🏨</div>
+      <div class="project-tag">Hotel</div>
+      <div class="project-overlay">
+        <div class="project-category">Social Media Management</div>
+        <div class="project-title">Bed&Pillow Hostel</div>
+        <div class="project-stats">
+          <div class="project-stat"><strong>6,037</strong> followers</div>
+          <div class="project-stat"><strong>82</strong> posts</div>
+        </div>
+        <div class="project-ig">View on Instagram ↗</div>
+      </div>
+    </a>
+
+    <a class="project-card reveal" href="https://www.instagram.com/dynamicsoft.uz" target="_blank" style="text-decoration:none; display:block;">
+      <div class="project-bg" style="background: linear-gradient(135deg, #2a1a3e, #1a0d2e);">💻</div>
+      <div class="project-tag">Tech</div>
+      <div class="project-overlay">
+        <div class="project-category">B2B Marketing</div>
+        <div class="project-title">Dynamicsoft</div>
+        <div class="project-stats">
+          <div class="project-stat"><strong>870</strong> followers</div>
+          <div class="project-stat"><strong>53</strong> posts</div>
+        </div>
+        <div class="project-ig">View on Instagram ↗</div>
+      </div>
+    </a>
+
+    <a class="project-card reveal" href="https://www.instagram.com/profi24.uz" target="_blank" style="text-decoration:none; display:block;">
+      <div class="project-bg" style="background: linear-gradient(135deg, #3a1a1a, #2e0d0d);">🛠️</div>
+      <div class="project-tag">Services</div>
+      <div class="project-overlay">
+        <div class="project-category">App Marketing</div>
+        <div class="project-title">Profi 24</div>
+        <div class="project-stats">
+          <div class="project-stat"><strong>23.4K</strong> followers</div>
+          <div class="project-stat"><strong>273</strong> posts</div>
+        </div>
+        <div class="project-ig">View on Instagram ↗</div>
+      </div>
+    </a>
+
+    <a class="project-card reveal" href="https://www.instagram.com/rosella.tashkent" target="_blank" style="text-decoration:none; display:block;">
+      <div class="project-bg" style="background: linear-gradient(135deg, #1a3a1a, #0d2e0d);">🌸</div>
+      <div class="project-tag">Florist</div>
+      <div class="project-overlay">
+        <div class="project-category">E-commerce + Content</div>
+        <div class="project-title">Rosella Tashkent</div>
+        <div class="project-stats">
+          <div class="project-stat"><strong>672</strong> followers</div>
+          <div class="project-stat"><strong>134</strong> posts</div>
+        </div>
+        <div class="project-ig">View on Instagram ↗</div>
+      </div>
+    </a>
+
+    <a class="project-card reveal" href="https://www.instagram.com/azza_light" target="_blank" style="text-decoration:none; display:block;">
+      <div class="project-bg" style="background: linear-gradient(135deg, #3a3a1a, #2e2e0d);">💡</div>
+      <div class="project-tag">Retail</div>
+      <div class="project-overlay">
+        <div class="project-category">Product Marketing</div>
+        <div class="project-title">AZZA Light</div>
+        <div class="project-stats">
+          <div class="project-stat"><strong>1,740</strong> followers</div>
+          <div class="project-stat"><strong>77</strong> posts</div>
+        </div>
+        <div class="project-ig">View on Instagram ↗</div>
+      </div>
+    </a>
+
+    <a class="project-card reveal" href="https://www.instagram.com/bunker_barbershop.24" target="_blank" style="text-decoration:none; display:block;">
+      <div class="project-bg" style="background: linear-gradient(135deg, #1a2a3a, #0d1e2e);">✂️</div>
+      <div class="project-tag">Beauty</div>
+      <div class="project-overlay">
+        <div class="project-category">Local Business</div>
+        <div class="project-title">Bunker Barbershop</div>
+        <div class="project-stats">
+          <div class="project-stat"><strong>451</strong> followers</div>
+          <div class="project-stat"><strong>35</strong> posts</div>
+        </div>
+        <div class="project-ig">View on Instagram ↗</div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-visual">
+    <div class="about-box">📱</div>
+    <div class="about-accent-box">
+      <span class="about-accent-num">9+</span>
+      <span class="about-accent-label">Projects</span>
+    </div>
+  </div>
+
+  <div class="about-text">
+    <p class="section-label reveal">About</p>
+    <h2 class="section-title reveal" style="font-size: clamp(36px,4vw,56px); margin-bottom: 32px;">I film with a phone<br><span class="italic">but think</span> like a brand</h2>
+    <p class="reveal">I'm Ali Abror — a social media manager and mobile content creator based in Uzbekistan. I specialize in building Instagram presences from scratch: strategy, video, design, targeting, and community management all in one.</p>
+    <p class="reveal">My edge? I shoot everything on phone. It's faster, more authentic, and performs better with algorithms — and I back it with real marketing strategy: competitor analysis, sales funnels, ICP profiling, and chatbot automation.</p>
+    <div class="skill-tags reveal">
+      <span class="skill-tag">Targeting</span>
+      <span class="skill-tag">Video Production</span>
+      <span class="skill-tag">Graphic Design</span>
+      <span class="skill-tag">Strategy</span>
+      <span class="skill-tag">Chat Bots</span>
+      <span class="skill-tag">Lead Magnets</span>
+      <span class="skill-tag">Sales Funnels</span>
+      <span class="skill-tag">ICP / CJM</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2 class="cta-title">
+    Ready to grow<br>
+    <span class="line2">your brand?</span>
+  </h2>
+  <p class="cta-sub">Let's build something that actually converts.</p>
+  <a href="https://wa.me/393925585028" class="btn-dark" target="_blank">Message on WhatsApp →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ALI ABROR</div>
+  <ul class="footer-links">
+    <li><button class="nav-btn" onclick="goTo('services')">Services</button></li>
+    <li><button class="nav-btn" onclick="goTo('work')">Portfolio</button></li>
+    <li><button class="nav-btn" onclick="goTo('about')">About</button></li>
+    <li><button class="nav-btn" onclick="goTo('contact')">Contact</button></li>
+  </ul>
+  <div class="footer-copy">© 2025 Ali Abror</div>
+</footer>
+
+<script>
+  // Scroll helper (avoids href interception in iframes)
+  function goTo(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, .project-card, .service-card').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
